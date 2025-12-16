@@ -1,0 +1,54 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Enterprise Security Scan</title>
+            <style>
+                body { font-family: 'Segoe UI', sans-serif; background: #1e1e2e; color: #fff; padding: 20px; }
+                .header { background: #2b2b40; padding: 20px; border-radius: 10px; border-bottom: 4px solid #6c5ce7; }
+                .card { background: #2b2b40; margin: 15px 0; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+                .HIGH { border-left: 5px solid #ff4757; }
+                .MEDIUM { border-left: 5px solid #ffa502; }
+                .code-block { background: #000; padding: 10px; font-family: monospace; color: #00ff00; border-radius: 5px; }
+                h2 { color: #a29bfe; }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <h1>🛡️ LogicGuard Enterprise Scanner</h1>
+                <p>Scan Date: 2025-12-16 20:58:05.644967</p>
+                <p>Target: BankingCore API v1.0</p>
+            </div>
+            <h2>Vulnerability Report</h2>
+        
+            <div class="card HIGH">
+                <h3>[HIGH] Negative Balance Injection</h3>
+                <p><b>Time:</b> 20:58:05</p>
+                <p><b>Details:</b> Logic Flaw Detected! Balance increased by 1000. Old: 5000, New: 6000</p>
+                <div class="code-block">Suggested Patch:<br>
+            # [SECURITY PATCH APPLIED]
+            if amount <= 0:
+                raise ValueError("Amount must be positive")
+            </div>
+            </div>
+            
+            <div class="card HIGH">
+                <h3>[HIGH] Negative Price Manipulation</h3>
+                <p><b>Time:</b> 20:58:05</p>
+                <p><b>Details:</b> Boundary Logic Failure! Price became negative (-100). Business owes money to client.</p>
+                <div class="code-block">Suggested Patch:<br>
+            # [SECURITY PATCH APPLIED]
+            if discount > price:
+                final_price = 0  # Cap at zero
+            if discount < 0:
+                raise ValueError("Invalid discount")
+            </div>
+            </div>
+            
+            <div class="card MEDIUM">
+                <h3>[MEDIUM] Implicit Type Casting</h3>
+                <p><b>Time:</b> 20:58:05</p>
+                <p><b>Details:</b> String accepted as Integer.</p>
+                <div class="code-block">Suggested Patch:<br># Ensure strict type checking</div>
+            </div>
+            </body></html>
